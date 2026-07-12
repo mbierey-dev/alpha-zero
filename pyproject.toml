@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "alphazero-chess"
+version = "0.1.0"
+description = "From-scratch AlphaZero for Chess, with learning/demonstration notebooks"
+authors = ["Martin <martin.bierey@gmail.com>"]
+readme = "README.md"
+package-mode = false
+
+# NOTE on dependencies:
+# The original src/requirements.txt is a 2018 Windows Anaconda dump (torch==1.0.0,
+# pywin32, ...). Those exact pins cannot be installed on this arm64 macOS machine.
+# We install the meaningful runtime subset at current, macOS-compatible versions.
+# The original code runs on these with only minor deprecation warnings.
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+torch = "^2.2"
+torchvision = "^0.17"
+numpy = "^1.26"
+matplotlib = "^3.8"
+pandas = "^2.2"
+jupyter = "^1.0"
+ipykernel = "^6.29"
+jupyterlab = "^4.6.0"
+lab = "^8.10"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
